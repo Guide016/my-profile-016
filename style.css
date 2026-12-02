@@ -187,6 +187,17 @@ p {
     background-color: rgba(255, 255, 255, 0.25);
 }
 
+.site-header nav a.nav-register-link {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.site-header nav a.nav-register-link:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+}
+
 body.dark-mode .site-header nav a:hover {
     background-color: rgba(255, 255, 255, 0.1);
 }
@@ -735,6 +746,180 @@ button:hover {
 }
 
 /* ==========================================================================
+   11.5 แบบฟอร์มสมัครสมาชิก (Register Form)
+   ========================================================================== */
+
+.register-form {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    cursor: pointer;
+}
+
+.form-group select:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 44px;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 8px;
+    margin: 0;
+    padding: 4px 8px;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.toggle-password-btn:hover {
+    background: transparent;
+    color: var(--primary-color);
+    transform: none;
+}
+
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.option-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    user-select: none;
+}
+
+.option-item:hover {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+}
+
+.option-item input[type="radio"],
+.option-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.option-item:has(input:checked) {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.form-actions .submit-btn {
+    flex: 2;
+    margin-top: 0;
+}
+
+.reset-btn {
+    flex: 1;
+    margin-top: 0;
+    padding: 14px;
+    font-size: 16px;
+    background: var(--bg-card-inner);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-input);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.reset-btn:hover {
+    background: var(--border-inner);
+    border-color: var(--text-muted);
+}
+
+.register-summary {
+    max-width: 720px;
+    margin: 20px auto 0;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--bg-card-inner);
+    border: 1px solid var(--border-inner);
+    text-align: left;
+    animation: fadeIn 0.3s ease;
+}
+
+.register-summary h3 {
+    color: var(--accent-blue);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.register-summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.register-summary-list li strong {
+    color: var(--text-title);
+}
+
+/* ==========================================================================
    12. หน้าต่างแสดงรายละเอียดผลงาน (Project Details Modal)
    ========================================================================== */
 
@@ -936,6 +1121,11 @@ button:hover {
     .projects-grid {
         grid-template-columns: 1fr;
     }
+
+    .form-grid,
+    .register-summary-list {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
@@ -983,5 +1173,9 @@ button:hover {
 
     .modal-content {
         padding: 20px 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
     }
 }

@@ -553,3 +553,143 @@ if (contactForm) {
         });
     });
 }
+
+
+// ==========================================================================
+// ส่วนที่ 7 Member Registration Form - ระบบแบบฟอร์มสมัครสมาชิก
+// ==========================================================================
+
+const registerForm = document.getElementById('registerForm');
+const registerAlert = document.getElementById('registerAlert');
+const registerSummary = document.getElementById('registerSummary');
+const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+const regPasswordInput = document.getElementById('regPassword');
+
+// ปุ่มสลับแสดง/ซ่อนรหัสผ่าน
+if (togglePasswordBtn && regPasswordInput) {
+    togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = regPasswordInput.getAttribute('type') === 'password';
+        regPasswordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        this.textContent = isPassword ? '🙈' : '👁️';
+    });
+}
+
+/**
+ * แสดงแถบแจ้งเตือนของฟอร์มสมัครสมาชิก
+ * @param {string} message
+ * @param {'success'|'error'} type
+ */
+function showRegisterAlert(message, type) {
+    if (!registerAlert) return;
+    registerAlert.textContent = message;
+    registerAlert.className = `contact-alert ${type}`;
+    registerAlert.style.display = 'block';
+    registerAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/**
+ * แสดงการ์ดสรุปข้อมูลสมาชิกที่ลงทะเบียนอย่างปลอดภัย (ป้องกัน XSS ด้วย textContent)
+ * @param {Object} data
+ */
+function renderRegisterSummary(data) {
+    if (!registerSummary) return;
+
+    registerSummary.innerHTML = '';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'ข้อมูลสมาชิกที่ลงทะเบียน';
+    registerSummary.appendChild(heading);
+
+    const list = document.createElement('ul');
+    list.className = 'register-summary-list';
+
+    const rows = [
+        ['ชื่อ-นามสกุล', data.fullname],
+        ['อีเมล', data.email],
+        ['เบอร์โทรศัพท์', data.phone],
+        ['วันเดือนปีเกิด', data.birthdate],
+        ['เพศ', data.gender],
+        ['ระดับการศึกษา', data.education],
+        ['งานอดิเรก', data.hobbies.length > 0 ? data.hobbies.join(', ') : 'ไม่ได้ระบุ']
+    ];
+
+    rows.forEach(([label, value]) => {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}: `;
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(value));
+        list.appendChild(li);
+    });
+
+    registerSummary.appendChild(list);
+    registerSummary.style.display = 'block';
+}
+
+if (registerForm) {
+    registerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const fullnameInput = document.getElementById('regFullname');
+        const emailInput = document.getElementById('regEmail');
+        const phoneInput = document.getElementById('regPhone');
+        const birthdateInput = document.getElementById('regBirthdate');
+        const educationInput = document.getElementById('regEducation');
+        const genderChecked = registerForm.querySelector('input[name="gender"]:checked');
+        const hobbyChecked = registerForm.querySelectorAll('input[name="hobbies"]:checked');
+
+        const fullname = fullnameInput ? fullnameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        const password = regPasswordInput ? regPasswordInput.value : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+        const birthdate = birthdateInput ? birthdateInput.value : '';
+        const education = educationInput ? educationInput.value : '';
+        const gender = genderChecked ? genderChecked.value : '';
+        const hobbies = Array.from(hobbyChecked).map(item => item.value);
+
+        // ตรวจสอบเพิ่มเติมกรณีกรอกช่องว่างล้วน
+        if (fullname.length < 2) {
+            showRegisterAlert('กรุณากรอกชื่อ-นามสกุลให้ถูกต้อง (อย่างน้อย 2 ตัวอักษร)', 'error');
+            if (fullnameInput) fullnameInput.focus();
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            showRegisterAlert('กรุณากรอกรูปแบบอีเมลให้ถูกต้อง', 'error');
+            if (emailInput) emailInput.focus();
+            return;
+        }
+
+        if (password.length < 6) {
+            showRegisterAlert('รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร', 'error');
+            if (regPasswordInput) regPasswordInput.focus();
+            return;
+        }
+
+        showRegisterAlert(`✓ สมัครสมาชิกสำเร็จ! ยินดีต้อนรับคุณ ${fullname}`, 'success');
+        renderRegisterSummary({
+            fullname,
+            email,
+            phone,
+            birthdate,
+            gender,
+            education,
+            hobbies
+        });
+    });
+
+    registerForm.addEventListener('reset', function () {
+        if (registerAlert) {
+            registerAlert.style.display = 'none';
+            registerAlert.textContent = '';
+        }
+        if (registerSummary) {
+            registerSummary.style.display = 'none';
+            registerSummary.innerHTML = '';
+        }
+        if (regPasswordInput && togglePasswordBtn) {
+            regPasswordInput.setAttribute('type', 'password');
+            togglePasswordBtn.textContent = '👁️';
+        }
+    });
+}
